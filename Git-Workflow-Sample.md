@@ -4,64 +4,164 @@
 
 
   ```yaml
-config_version: 0.45.0
-graph_git_log_limit: 40
-issue_tracker_path: https://metaory.atlassian.net/browse/{taskId}
-sleep_between_commands: 1000
+version: 0.62.4
+sleep: 1000
 workflows:
-  bugfix:
-    branch: '{branchType}/{taskId}-{description}'
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - autocomplete checkout flight
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
-  feature:
-    branch: '{branchType}/{taskId}-{description}'
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - autocomplete checkout flight
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
-  flight:
-    branch: flight/{description}
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
-  hotfix:
-    branch: '{branchType}/{taskId}-{description}'
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
-  other:
-    branch: '{branchType}/{taskId}-{description}'
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - autocomplete checkout flight
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
+    flight:
+      description: flight example workflow
+      args:
+        - name: taskId
+          type: string
+          export: taskId
+        - name: description
+          type: string
+          export: description
+        - name: MXF_BUG_TRACKER_NAME
+          type: env
+          default: jira
+          export: bugTrackerName
+        - name: MXF_BUG_TRACKER_TENANT
+          type: env
+          default: metaory
+          export: bugTrackerTenant
+      steps:
+        - git fetch origin
+        - git checkout master
+        - git merge origin/master
+        - checkout-branch:
+            base: master
+        - git checkout -b {workflow}/{description}
+        - git status
+        - confirm git push --set-upstream origin {workflow}/{description}
+        - list-logs:
+            limit: 100
+        - log-bugtracker:
+            bugtracker: "{bugTrackerName}"
+            tenant: "{bugTrackerTenant}"
+    feature:
+      description: feature example workflow
+      args:
+        - name: taskId
+          type: string
+          export: taskId
+        - name: description
+          type: string
+          export: description
+        - name: MXF_BUG_TRACKER_NAME
+          type: env
+          default: jira
+          export: bugTrackerName
+        - name: MXF_BUG_TRACKER_TENANT
+          type: env
+          default: metaory
+          export: bugTrackerTenant
+      steps:
+        - git fetch origin
+        - git checkout master
+        - git merge origin/master
+        - checkout-branch:
+            base: flight
+        - git checkout -b {workflow}/{taskId}-{description}
+        - git status
+        - confirm git push --set-upstream origin {workflow}/{taskId}-{description}
+        - list-logs:
+            limit: 100
+        - log-bugtracker:
+            bugtracker: "{bugTrackerName}"
+            tenant: "{bugTrackerTenant}"
+    bugfix:
+      description: bugfix example workflow
+      args:
+        - name: taskId
+          type: string
+          export: taskId
+        - name: description
+          type: string
+          export: description
+        - name: MXF_BUG_TRACKER_NAME
+          type: env
+          default: jira
+          export: bugTrackerName
+        - name: MXF_BUG_TRACKER_TENANT
+          type: env
+          default: metaory
+          export: bugTrackerTenant
+      steps:
+        - git fetch origin
+        - git checkout master
+        - git merge origin/master
+        - checkout-branch:
+            base: flight
+        - git checkout -b {workflow}/{taskId}-{description}
+        - git status
+        - confirm git push --set-upstream origin {workflow}/{taskId}-{description}
+        - list-logs:
+            limit: 100
+        - log-bugtracker:
+            bugtracker: "{bugTrackerName}"
+            tenant: "{bugTrackerTenant}"
+    other:
+      description: other example workflow
+      args:
+        - name: taskId
+          type: string
+          export: taskId
+        - name: description
+          type: string
+          export: description
+        - name: MXF_BUG_TRACKER_NAME
+          type: env
+          default: jira
+          export: bugTrackerName
+        - name: MXF_BUG_TRACKER_TENANT
+          type: env
+          default: metaory
+          export: bugTrackerTenant
+      steps:
+        - git fetch origin
+        - git checkout master
+        - git merge origin/master
+        - checkout-branch:
+            base: flight
+        - git checkout -b {workflow}/{taskId}-{description}
+        - git status
+        - confirm git push --set-upstream origin {workflow}/{taskId}-{description}
+        - list-logs:
+            limit: 100
+        - log-bugtracker:
+            bugtracker: "{bugTrackerName}"
+            tenant: "{bugTrackerTenant}"
+    hotfix:
+      description: hotfix example workflow
+      args:
+        - name: taskId
+          type: string
+          export: taskId
+        - name: description
+          type: string
+          export: description
+        - name: MXF_BUG_TRACKER_NAME
+          type: env
+          default: jira
+          export: bugTrackerName
+        - name: MXF_BUG_TRACKER_TENANT
+          type: env
+          default: metaory
+          export: bugTrackerTenant
+      steps:
+        - git fetch origin
+        - git checkout master
+        - git merge origin/master
+        - checkout-branch:
+            base: master
+        - git checkout -b {workflow}/{taskId}-{description}
+        - git status
+        - confirm git push --set-upstream origin {workflow}/{taskId}-{description}
+        - list-logs:
+            limit: 100
+        - log-bugtracker:
+            bugtracker: "{bugTrackerName}"
+            tenant: "{bugTrackerTenant}"
   ```
 </details>
 
