@@ -1,3 +1,5 @@
+![mxflow v0.47.21](https://raw.githubusercontent.com/wiki/metaory/mxflow-cli/assets/gifcast_git-flow.gif)
+
 # Sample config
 <details>
   <summary>sample-generated-config-file</summary>
@@ -30,9 +32,9 @@ workflows:
         - git merge origin/master
         - checkout-branch:
             base: master
-        - git checkout -b {workflow}/{description}
+        - git checkout -b flight/{description}
         - git status
-        - confirm git push --set-upstream origin {workflow}/{description}
+        - confirm git push --set-upstream origin flight/{description}
         - list-logs:
             limit: 100
         - log-bugtracker:
@@ -61,9 +63,9 @@ workflows:
         - git merge origin/master
         - checkout-branch:
             base: flight
-        - git checkout -b {workflow}/{taskId}-{description}
+        - git checkout -b feature/{taskId}-{description}
         - git status
-        - confirm git push --set-upstream origin {workflow}/{taskId}-{description}
+        - confirm git push --set-upstream origin feature/{taskId}-{description}
         - list-logs:
             limit: 100
         - log-bugtracker:
@@ -92,9 +94,9 @@ workflows:
         - git merge origin/master
         - checkout-branch:
             base: flight
-        - git checkout -b {workflow}/{taskId}-{description}
+        - git checkout -b bugfix/{taskId}-{description}
         - git status
-        - confirm git push --set-upstream origin {workflow}/{taskId}-{description}
+        - confirm git push --set-upstream origin bugfix/{taskId}-{description}
         - list-logs:
             limit: 100
         - log-bugtracker:
@@ -123,9 +125,9 @@ workflows:
         - git merge origin/master
         - checkout-branch:
             base: flight
-        - git checkout -b {workflow}/{taskId}-{description}
+        - git checkout -b other/{taskId}-{description}
         - git status
-        - confirm git push --set-upstream origin {workflow}/{taskId}-{description}
+        - confirm git push --set-upstream origin other/{taskId}-{description}
         - list-logs:
             limit: 100
         - log-bugtracker:
@@ -154,9 +156,9 @@ workflows:
         - git merge origin/master
         - checkout-branch:
             base: master
-        - git checkout -b {workflow}/{taskId}-{description}
+        - git checkout -b hotfix/{taskId}-{description}
         - git status
-        - confirm git push --set-upstream origin {workflow}/{taskId}-{description}
+        - confirm git push --set-upstream origin hotfix/{taskId}-{description}
         - list-logs:
             limit: 100
         - log-bugtracker:
