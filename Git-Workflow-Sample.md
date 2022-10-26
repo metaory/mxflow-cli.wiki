@@ -10,6 +10,18 @@ version: 0.63.0
 sleep: 1000
 exit_on_error: false
 workflows:
+    resolve-conflict-dev:
+      description: create resolve conflict branch
+      steps:
+        - git fetch --all
+        - git checkout -b resolved-conflict/{current-branch}
+        - git push --set-upstream origin resolved-conflict/{current-branch}
+        - git merge origin/dev
+    sync-master:
+      description: sync branch with master
+      steps:
+        - git fetch --all
+        - git merge origin/master
     create-flight:
       description: create new flight branch workflow
       args:
