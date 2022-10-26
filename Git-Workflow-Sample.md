@@ -6,58 +6,39 @@
 
 
   ```yaml
-version: 0.62.4
+version: 0.63.0
 sleep: 1000
+exit_on_error: false
 workflows:
-    flight:
-      description: flight example workflow
+    create-flight:
+      description: create new flight branch workflow
       args:
         - name: taskId
           type: string
-          export: taskId
         - name: description
           type: string
-          export: description
-        - name: MXF_BUG_TRACKER_NAME
-          type: env
-          default: jira
-          export: bugTrackerName
-        - name: MXF_BUG_TRACKER_TENANT
-          type: env
-          default: metaory
-          export: bugTrackerTenant
       steps:
+        - echo running {workflow}
         - git fetch origin
         - git checkout master
         - git merge origin/master
-        - checkout-branch:
-            base: master
         - git checkout -b flight/{description}
         - git status
         - confirm git push --set-upstream origin flight/{description}
         - list-logs:
             limit: 100
         - log-bugtracker:
-            bugtracker: "{bugTrackerName}"
-            tenant: "{bugTrackerTenant}"
-    feature:
-      description: feature example workflow
+            bugtracker: "{MXF_BUG_TRACKER_NAME}"
+            tenant: "{MXF_BUG_TRACKER_TENANT}"
+    create-feature:
+      description: create new feature branch workflow
       args:
         - name: taskId
           type: string
-          export: taskId
         - name: description
           type: string
-          export: description
-        - name: MXF_BUG_TRACKER_NAME
-          type: env
-          default: jira
-          export: bugTrackerName
-        - name: MXF_BUG_TRACKER_TENANT
-          type: env
-          default: metaory
-          export: bugTrackerTenant
       steps:
+        - echo running {workflow}
         - git fetch origin
         - git checkout master
         - git merge origin/master
@@ -69,26 +50,17 @@ workflows:
         - list-logs:
             limit: 100
         - log-bugtracker:
-            bugtracker: "{bugTrackerName}"
-            tenant: "{bugTrackerTenant}"
-    bugfix:
-      description: bugfix example workflow
+            bugtracker: "{MXF_BUG_TRACKER_NAME}"
+            tenant: "{MXF_BUG_TRACKER_TENANT}"
+    create-bugfix:
+      description: create new bugfix branch workflow
       args:
         - name: taskId
           type: string
-          export: taskId
         - name: description
           type: string
-          export: description
-        - name: MXF_BUG_TRACKER_NAME
-          type: env
-          default: jira
-          export: bugTrackerName
-        - name: MXF_BUG_TRACKER_TENANT
-          type: env
-          default: metaory
-          export: bugTrackerTenant
       steps:
+        - echo running {workflow}
         - git fetch origin
         - git checkout master
         - git merge origin/master
@@ -100,26 +72,17 @@ workflows:
         - list-logs:
             limit: 100
         - log-bugtracker:
-            bugtracker: "{bugTrackerName}"
-            tenant: "{bugTrackerTenant}"
-    other:
-      description: other example workflow
+            bugtracker: "{MXF_BUG_TRACKER_NAME}"
+            tenant: "{MXF_BUG_TRACKER_TENANT}"
+    create-other:
+      description: create new other branch workflow
       args:
         - name: taskId
           type: string
-          export: taskId
         - name: description
           type: string
-          export: description
-        - name: MXF_BUG_TRACKER_NAME
-          type: env
-          default: jira
-          export: bugTrackerName
-        - name: MXF_BUG_TRACKER_TENANT
-          type: env
-          default: metaory
-          export: bugTrackerTenant
       steps:
+        - echo running {workflow}
         - git fetch origin
         - git checkout master
         - git merge origin/master
@@ -131,39 +94,29 @@ workflows:
         - list-logs:
             limit: 100
         - log-bugtracker:
-            bugtracker: "{bugTrackerName}"
-            tenant: "{bugTrackerTenant}"
-    hotfix:
-      description: hotfix example workflow
+            bugtracker: "{MXF_BUG_TRACKER_NAME}"
+            tenant: "{MXF_BUG_TRACKER_TENANT}"
+    create-hotfix:
+      description: create new hotfix branch workflow
       args:
         - name: taskId
           type: string
-          export: taskId
         - name: description
           type: string
-          export: description
-        - name: MXF_BUG_TRACKER_NAME
-          type: env
-          default: jira
-          export: bugTrackerName
-        - name: MXF_BUG_TRACKER_TENANT
-          type: env
-          default: metaory
-          export: bugTrackerTenant
       steps:
+        - echo running {workflow}
         - git fetch origin
         - git checkout master
         - git merge origin/master
-        - checkout-branch:
-            base: master
         - git checkout -b hotfix/{taskId}-{description}
         - git status
         - confirm git push --set-upstream origin hotfix/{taskId}-{description}
         - list-logs:
             limit: 100
         - log-bugtracker:
-            bugtracker: "{bugTrackerName}"
-            tenant: "{bugTrackerTenant}"
+            bugtracker: "{MXF_BUG_TRACKER_NAME}"
+            tenant: "{MXF_BUG_TRACKER_TENANT}"
+
   ```
 </details>
 
